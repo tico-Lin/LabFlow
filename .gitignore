@@ -1,0 +1,36 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Runtime user workspace, encrypted vaults & sync sandboxes
+data/vault/*.json
+data/vault/*
+!data/vault/.gitkeep
+data/workspace/*
+!data/workspace/.gitkeep
+data/cloud_sandbox_mirror/
+data/drive_sync/
+
+# Private raw instrument datasets (never commit)
+Example/
+
+# Test & browser verification artifacts
+test-results/
+playwright-report/
+.playwright-cli/
+
+# AI Studio metadata & multi-OS release build outputs
+.aistudio/
+public/assets/aistudio/
+dist-server/
+release/
+LabFlow-Data/
+

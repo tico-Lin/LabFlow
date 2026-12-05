@@ -1,0 +1,75 @@
+appId: org.labflow.desktop
+productName: LabFlow
+copyright: Copyright © LabFlow Contributors (GPL-3.0-or-later)
+directories:
+  output: release
+asar: true
+asarUnpack:
+  - dist-server/**/*
+  - dist/**/*
+files:
+  - electron/**/*
+  - dist/**/*
+  - dist-server/**/*
+  - package.json
+  - LICENSE
+  - "!**/*.map"
+  - "!dist/assets/aistudio/**"
+  - "!data/**"
+  - "!tests/**"
+  - "!src/**"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  artifactName: LabFlow-${version}-win-${arch}-Setup.${ext}
+
+portable:
+  artifactName: LabFlow-${version}-win-${arch}-Portable.${ext}
+
+mac:
+  category: public.app-category.education
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+    - target: zip
+      arch:
+        - arm64
+        - x64
+
+dmg:
+  artifactName: LabFlow-${version}-mac-${arch}.${ext}
+
+zip:
+  artifactName: LabFlow-${version}-mac-${arch}-Portable.${ext}
+
+linux:
+  category: Science
+  maintainer: LabFlow Maintainers
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+
+appImage:
+  artifactName: LabFlow-${version}-linux-${arch}.${ext}
+
+deb:
+  artifactName: LabFlow-${version}-linux-${arch}.${ext}

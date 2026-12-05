@@ -1,0 +1,14 @@
+{
+  "appId": "org.labflow.scientific.os",
+  "appName": "LabFlow",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  }
+}

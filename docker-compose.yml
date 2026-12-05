@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+services:
+  labflow-cloud-hub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: labflow-cloud-hub
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      LABFLOW_ROLE: cloud-hub
+      OLLAMA_URL: http://ollama:11434
+      LABFLOW_ZFS_POOL: tank/labflow/raw_immutable
+      LABFLOW_VAULT_SECRET: ${LABFLOW_VAULT_SECRET:-labflow-change-me-in-production}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    volumes:
+      - ./data/vault:/app/data/vault
+      - ./data/drive_sync:/app/data/drive_sync
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: labflow-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+
+volumes:
+  ollama_models:

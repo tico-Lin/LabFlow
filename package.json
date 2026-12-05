@@ -1,0 +1,51 @@
+{
+  "name": "labflow",
+  "version": "1.0.0",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "start": "node server.ts",
+    "build": "vite build",
+    "build:server": "node scripts/build-release.mjs --server-only",
+    "build:portable-web": "node scripts/build-release.mjs",
+    "dist:win": "npm run build:server && electron-builder --win --config electron-builder.yml",
+    "dist:mac": "npm run build:server && electron-builder --mac --config electron-builder.yml",
+    "dist:linux": "npm run build:server && electron-builder --linux --config electron-builder.yml",
+    "preview": "vite preview",
+    "clean": "rm -rf dist dist-server release server.js",
+    "lint": "tsc --noEmit",
+    "test:unit": "tsx --test src/engines/engines.test.ts src/i18n/i18n.test.ts",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.1.1",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}
