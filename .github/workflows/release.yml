@@ -2,6 +2,8 @@ name: LabFlow Multi-OS Release
 
 on:
   push:
+    branches:
+      - main
     tags:
       - "v*"
   workflow_dispatch:
@@ -11,24 +13,76 @@ on:
         required: false
         default: ""
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
   packages: write
 
 jobs:
   verify:
-    name: Verify & Build Web Portable
+    name: Check Version, Verify & Build Web Portable
     runs-on: ubuntu-latest
+    outputs:
+      should_release: ${{ steps.check_version.outputs.should_release }}
+      should_publish: ${{ steps.check_version.outputs.should_publish }}
+      target_tag: ${{ steps.check_version.outputs.target_tag }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Check release version
+        id: check_version
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_RELEASE_TAG: ${{ github.event.inputs.release_tag }}
+        run: |
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          AUTO_TAG="v${PKG_VERSION}"
+
+          if [[ "${EVENT_NAME}" == "workflow_dispatch" ]]; then
+            if [[ -n "${INPUT_RELEASE_TAG}" ]]; then
+              echo "Manual release requested for ${INPUT_RELEASE_TAG}."
+              echo "should_release=true" >> "$GITHUB_OUTPUT"
+              echo "should_publish=true" >> "$GITHUB_OUTPUT"
+              echo "target_tag=${INPUT_RELEASE_TAG}" >> "$GITHUB_OUTPUT"
+            else
+              echo "Manual dry-run build requested (no release tag specified)."
+              echo "should_release=true" >> "$GITHUB_OUTPUT"
+              echo "should_publish=false" >> "$GITHUB_OUTPUT"
+              echo "target_tag=" >> "$GITHUB_OUTPUT"
+            fi
+          elif [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            echo "Tag push detected: ${GITHUB_REF_NAME}."
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+            echo "should_publish=true" >> "$GITHUB_OUTPUT"
+            echo "target_tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          else
+            EXISTING="$(git ls-remote --tags origin "refs/tags/${AUTO_TAG}")"
+            if [[ -z "${EXISTING}" ]]; then
+              echo "Tag ${AUTO_TAG} does not exist yet — triggering automatic multi-OS release."
+              echo "should_release=true" >> "$GITHUB_OUTPUT"
+              echo "should_publish=true" >> "$GITHUB_OUTPUT"
+              echo "target_tag=${AUTO_TAG}" >> "$GITHUB_OUTPUT"
+            else
+              echo "Tag ${AUTO_TAG} already exists on origin — skipping release pipeline."
+              echo "should_release=false" >> "$GITHUB_OUTPUT"
+              echo "should_publish=false" >> "$GITHUB_OUTPUT"
+              echo "target_tag=" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
       - name: Setup Node.js 22
+        if: steps.check_version.outputs.should_release == 'true'
         uses: actions/setup-node@v7
         with:
           node-version: 22
 
       - name: Install dependencies
+        if: steps.check_version.outputs.should_release == 'true'
         run: |
           if [ -f package-lock.json ]; then
             npm ci --legacy-peer-deps
@@ -37,15 +91,19 @@ jobs:
           fi
 
       - name: Type-check TypeScript
+        if: steps.check_version.outputs.should_release == 'true'
         run: npm run lint
 
       - name: Run unit & release-audit tests
+        if: steps.check_version.outputs.should_release == 'true'
         run: npm run test:unit
 
       - name: Build Web Portable ZIP
+        if: steps.check_version.outputs.should_release == 'true'
         run: npm run build:portable-web
 
       - name: Upload Web Portable artifact
+        if: steps.check_version.outputs.should_release == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: labflow-web-portable
@@ -55,6 +113,7 @@ jobs:
   build-desktop:
     name: Build Desktop (${{ matrix.target }})
     needs: verify
+    if: needs.verify.outputs.should_release == 'true'
     fail-fast: false
     runs-on: ${{ matrix.os }}
     strategy:
@@ -118,6 +177,7 @@ jobs:
   publish-docker:
     name: Build & Publish Docker Image (GHCR)
     needs: verify
+    if: needs.verify.outputs.should_release == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -133,23 +193,17 @@ jobs:
         id: docker_meta
         shell: bash
         env:
-          INPUT_RELEASE_TAG: ${{ github.event.inputs.release_tag }}
+          SHOULD_PUBLISH: ${{ needs.verify.outputs.should_publish }}
+          TARGET_TAG: ${{ needs.verify.outputs.target_tag }}
         run: |
           REPO_LOWER="$(echo "${GITHUB_REPOSITORY}" | tr '[:upper:]' '[:lower:]')"
-          if [[ -n "${INPUT_RELEASE_TAG}" ]]; then
-            SHOULD_PUSH="true"
-            TAG_VALUE="${INPUT_RELEASE_TAG}"
-            TAGS="ghcr.io/${REPO_LOWER}:${TAG_VALUE},ghcr.io/${REPO_LOWER}:latest"
-          elif [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
-            SHOULD_PUSH="true"
-            TAG_VALUE="${GITHUB_REF_NAME}"
-            TAGS="ghcr.io/${REPO_LOWER}:${TAG_VALUE},ghcr.io/${REPO_LOWER}:latest"
+          if [[ "${SHOULD_PUBLISH}" == "true" ]] && [[ -n "${TARGET_TAG}" ]]; then
+            echo "push=true" >> "$GITHUB_OUTPUT"
+            echo "tags=ghcr.io/${REPO_LOWER}:${TARGET_TAG},ghcr.io/${REPO_LOWER}:latest" >> "$GITHUB_OUTPUT"
           else
-            SHOULD_PUSH="false"
-            TAGS="ghcr.io/${REPO_LOWER}:dry-run"
+            echo "push=false" >> "$GITHUB_OUTPUT"
+            echo "tags=ghcr.io/${REPO_LOWER}:dry-run" >> "$GITHUB_OUTPUT"
           fi
-          echo "push=${SHOULD_PUSH}" >> "$GITHUB_OUTPUT"
-          echo "tags=${TAGS}" >> "$GITHUB_OUTPUT"
 
       - name: Log in to GitHub Container Registry
         if: steps.docker_meta.outputs.push == 'true'
@@ -174,6 +228,7 @@ jobs:
   publish-release:
     name: Assemble Checksums & Publish GitHub Release
     needs: [verify, build-desktop, publish-docker]
+    if: needs.verify.outputs.should_release == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -197,28 +252,12 @@ jobs:
           name: labflow-release-checksums
           path: all-artifacts/SHA256SUMS.txt
 
-      - name: Resolve release tag
-        id: release_meta
-        shell: bash
-        env:
-          INPUT_RELEASE_TAG: ${{ github.event.inputs.release_tag }}
-        run: |
-          if [[ -n "${INPUT_RELEASE_TAG}" ]]; then
-            echo "should_publish=true" >> "$GITHUB_OUTPUT"
-            echo "tag_name=${INPUT_RELEASE_TAG}" >> "$GITHUB_OUTPUT"
-          elif [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
-            echo "should_publish=true" >> "$GITHUB_OUTPUT"
-            echo "tag_name=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
-          else
-            echo "should_publish=false" >> "$GITHUB_OUTPUT"
-            echo "tag_name=" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Publish GitHub Release
-        if: steps.release_meta.outputs.should_publish == 'true'
+        if: needs.verify.outputs.should_publish == 'true' && needs.verify.outputs.target_tag != ''
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ steps.release_meta.outputs.tag_name }}
+          tag_name: ${{ needs.verify.outputs.target_tag }}
+          target_commitish: ${{ github.sha }}
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: |
