@@ -1,0 +1,94 @@
+name: Bug Report
+description: Report a reproducible defect in LabFlow
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue with LabFlow. Please avoid attaching private, unpublished, or personally identifiable raw experimental data.
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 10 / 11 (x64)
+        - macOS (Apple Silicon arm64)
+        - macOS (Intel x64)
+        - Linux (Ubuntu / Debian x64)
+        - Linux (Other distro)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: distribution
+    attributes:
+      label: Distribution Package
+      options:
+        - Desktop Installer (.exe Setup / .dmg / .deb)
+        - Desktop Portable (Portable.exe / Portable.zip / .AppImage)
+        - Web Portable ZIP (Start-LabFlow script)
+        - Docker Container (GHCR / local image)
+        - Local Source (npm run dev / npm start)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: studio
+    attributes:
+      label: Affected Workspace / Studio
+      options:
+        - Home & Dashboard
+        - Knowledge Star Map
+        - Workspace File Manager
+        - Analysis Pipelines (Electrochem / XRD / XAS / XPS / NMR / BET / TGA)
+        - Workbook Studio
+        - Graph Studio
+        - Code Studio
+        - Markdown Notes & ELN
+        - Document Studio
+        - LaTeX Studio
+        - Slides & Poster Studio
+        - Molecular & Crystal Structure Studio
+        - Microscopy Pro
+        - Photo Studio
+        - CAD Studio (2D/3D)
+        - Video Director
+        - Cloud Sync / Settings / Packaging
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: LabFlow Version
+      placeholder: "v1.0.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Describe the issue and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Browser Console / Server Logs (Optional)
+      description: Paste any relevant console or terminal errors (redact private paths or API keys).
+      render: text

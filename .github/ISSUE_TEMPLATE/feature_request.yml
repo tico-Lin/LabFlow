@@ -1,0 +1,52 @@
+name: Feature Request
+description: Propose a new scientific engine, file format, or workflow enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Target Workspace / Studio
+      options:
+        - Home & Dashboard
+        - Knowledge Star Map
+        - Workspace File Manager / File Formats
+        - Analysis Pipelines
+        - Workbook Studio
+        - Graph Studio
+        - Code Studio
+        - Markdown Notes & ELN
+        - Document Studio
+        - LaTeX Studio
+        - Slides & Poster Studio
+        - Molecular & Crystal Structure Studio
+        - Microscopy Pro
+        - Photo Studio
+        - CAD Studio (2D/3D)
+        - Video Director
+        - Multi-OS Packaging / CI-CD
+        - Internationalization (i18n)
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Scientific or Workflow Problem
+      description: What research task is difficult or missing today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Capability
+      description: Describe the expected behavior, inputs/outputs, or file formats (e.g., CIF, HDF5, MOL V2000, VAMAS, Bio-Logic).
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Standards or Format Specifications (Optional)
+      description: Link to open file format specifications, mathematical equations, or literature standards.
