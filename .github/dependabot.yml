@@ -22,7 +22,11 @@ updates:
       day: "monday"
       time: "09:00"
       timezone: "UTC"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
     labels:
       - "ci"
       - "dependencies"
+    groups:
+      actions-all:
+        patterns:
+          - "*"

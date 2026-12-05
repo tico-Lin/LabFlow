@@ -101,9 +101,9 @@ function main() {
   const version = String(pkg.version || '1.0.0');
   const license = String(pkg.license || 'GPL-3.0-or-later');
   const githubRepo = (process.env.GITHUB_REPOSITORY || '').trim();
-  const repoDisplay = githubRepo || 'your-org/labflow';
+  const repoDisplay = githubRepo || 'tico-Lin/LabFlow';
   const repoLower = repoDisplay.toLowerCase();
-  const repoUrl = githubRepo ? `https://github.com/${githubRepo}` : 'https://github.com/your-org/labflow';
+  const repoUrl = githubRepo ? `https://github.com/${githubRepo}` : 'https://github.com/tico-Lin/LabFlow';
   const releaseBaseUrl = `${repoUrl}/releases/download/v${version}`;
   const releasesPageUrl = `${repoUrl}/releases/latest`;
 

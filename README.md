@@ -1,18 +1,16 @@
 # LabFlow v1.0.0
 
-[![CI](https://img.shields.io/github/actions/workflow/status/your-org/labflow/ci.yml?branch=main&label=CI)](https://github.com/your-org/labflow/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/your-org/labflow?label=Release)](https://github.com/your-org/labflow/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/tico-Lin/LabFlow/ci.yml?branch=main&label=CI)](https://github.com/tico-Lin/LabFlow/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/tico-Lin/LabFlow?label=Release)](https://github.com/tico-Lin/LabFlow/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](./LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20%20%28LTS%2022%29-339933.svg)](https://nodejs.org/)
-[![Docs](https://img.shields.io/badge/Docs-GitHub%20Pages-0f4c81.svg)](https://your-org.github.io/labflow/)
-
-> *Tip for fork/mirror maintainers: replace `your-org/labflow` and `your-org.github.io/labflow` above with your repository's `<owner>/<repo>` to activate live badges and GitHub Pages links.*
+[![Docs](https://img.shields.io/badge/Docs-GitHub%20Pages-0f4c81.svg)](https://tico-lin.github.io/LabFlow/)
 
 **LabFlow** is an open-source, local-first scientific research operating system and integrated workstation built for experimentalists, materials scientists, chemists, and engineering labs. It unifies instrument data analysis, publication-grade graphing, molecular & crystal structure design, electronic lab notebooks (ELN), and disk-persisted scientific file management inside a single web application.
 
 **LabFlow** 是一款開源、在地優先的科研工作站整合平台，專為材料、化學、電化學與工程實驗室打造，將儀器光譜分析、期刊級繪圖、分子與無機晶體設計、電子實驗筆記（ELN）與實體磁碟檔案管理整合於單一應用程式。
 
-[Online Documentation (GitHub Pages)](https://your-org.github.io/labflow/) · [Downloads](#download--distribution-matrix--下載與多平台發行版對照表) · [Changelog](./CHANGELOG.md) · [Contributing](./CONTRIBUTING.md) · [Security Policy](./SECURITY.md)
+[Online Documentation (GitHub Pages)](https://tico-lin.github.io/LabFlow/) · [Downloads](#download--distribution-matrix--下載與多平台發行版對照表) · [Changelog](./CHANGELOG.md) · [Contributing](./CONTRIBUTING.md) · [Security Policy](./SECURITY.md)
 
 ---
 
@@ -73,8 +71,8 @@ LabFlow v1.0.0 ships as **Desktop Installers** (zero dependencies), **Desktop Po
 
 ### Local Development
 ```bash
-git clone https://github.com/your-org/labflow.git
-cd labflow
+git clone https://github.com/tico-Lin/LabFlow.git
+cd LabFlow
 npm install
 cp .env.example .env
 npm run dev
@@ -114,8 +112,8 @@ npm run dist:linux   # Linux x64 AppImage + .deb
 
 ### Docker & GitHub Container Registry (GHCR)
 ```bash
-# Pull prebuilt image from GHCR (replace <owner>/<repo>)
-docker run -d --name labflow -p 3000:3000 -e LABFLOW_DATA_DIR=/app/data -v $(pwd)/data:/app/data ghcr.io/your-org/labflow:v1.0.0
+# Pull prebuilt image from GHCR
+docker run -d --name labflow -p 3000:3000 -e LABFLOW_DATA_DIR=/app/data -v $(pwd)/data:/app/data ghcr.io/tico-lin/labflow:v1.0.0
 
 # Or build locally
 docker build -t labflow:1.0.0 .

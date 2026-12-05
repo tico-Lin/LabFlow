@@ -10,8 +10,8 @@ Thank you for your interest in contributing to **LabFlow**! We welcome bug repor
 
 ### Clone & Run Locally
 ```bash
-git clone https://github.com/your-org/labflow.git
-cd labflow
+git clone https://github.com/tico-Lin/LabFlow.git
+cd LabFlow
 npm install
 cp .env.example .env
 npm run dev
