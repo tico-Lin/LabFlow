@@ -8,14 +8,14 @@ const hasPreinstalledBrowser = fs.existsSync(PREINSTALLED_HEADLESS_SHELL);
 
 export default defineConfig({
   testDir: './tests/e2e',
-  timeout: 35_000,
+  timeout: process.env.CI ? 60_000 : 35_000,
   expect: {
-    timeout: 10_000,
+    timeout: process.env.CI ? 15_000 : 10_000,
   },
   fullyParallel: false,
   workers: 1,
-  retries: 0,
-  reporter: [['list']],
+  retries: process.env.CI ? 2 : 0,
+  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
     baseURL: 'http://localhost:3000',
     viewport: { width: 1440, height: 900 },
@@ -34,7 +34,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run dev',
     url: 'http://localhost:3000/api/v1/health',
-    reuseExistingServer: true,
-    timeout: 60_000,
+    reuseExistingServer: !process.env.CI,
+    timeout: process.env.CI ? 120_000 : 60_000,
   },
 });

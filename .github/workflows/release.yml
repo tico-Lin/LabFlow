@@ -114,9 +114,9 @@ jobs:
     name: Build Desktop (${{ matrix.target }})
     needs: verify
     if: needs.verify.outputs.should_release == 'true'
-    fail-fast: false
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         include:
           - target: windows-x64
