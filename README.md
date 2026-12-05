@@ -42,7 +42,7 @@ LabFlow v1.0.0 ships as **Desktop Installers** (zero dependencies), **Desktop Po
 | Distribution / 發行版本 | Windows (`x64`) | macOS (`arm64` / `x64`) | Linux (`x64`) | Data Storage & Use Case / 資料位置與適用情境 |
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Desktop Installer (安裝版)** | `LabFlow-1.0.0-win-x64-Setup.exe` *(NSIS Wizard)* | `LabFlow-1.0.0-mac-arm64.dmg`<br>`LabFlow-1.0.0-mac-x64.dmg` | `LabFlow-1.0.0-linux-x64.deb` | Standalone desktop app (**no Node.js required**). Saves workspace under OS user data directory (`%APPDATA%/LabFlow/data`, `~/Library/Application Support/LabFlow/data`, `~/.config/LabFlow/data`). |
-| **2. Desktop Portable (免安裝版)** | `LabFlow-1.0.0-win-x64-Portable.exe` | `LabFlow-1.0.0-mac-arm64-Portable.zip`<br>`LabFlow-1.0.0-mac-x64-Portable.zip` | `LabFlow-1.0.0-linux-x64.AppImage` | **No admin rights required; USB-ready.** Stores all workspace & vault files alongside the executable in `LabFlow-Data/`. |
+| **2. Desktop Portable (免安裝版)** | `LabFlow-1.0.0-win-x64-Portable.exe` | `LabFlow-1.0.0-mac-arm64.zip`<br>`LabFlow-1.0.0-mac-x64.zip` | `LabFlow-1.0.0-linux-x64.AppImage` | **No admin rights required; USB-ready.** Stores all workspace & vault files alongside the executable in `LabFlow-Data/`. |
 | **3. Web Portable ZIP (輕量可攜版)** | `LabFlow-1.0.0-web-portable.zip` *(double-click `Start-LabFlow.bat`)* | Same ZIP *(double-click `Start-LabFlow.command`)* | Same ZIP *(run `./start-labflow.sh`)* | Smallest footprint (`< 5 MB`, requires Node.js 20+). Auto-selects a free local port and saves data in `./LabFlow-Data/`. |
 | **4. Docker Container (容器版)** | `docker run ...` | Same | Same | Lab server / NAS deployment with persistent bind-mounted data directory (`LABFLOW_DATA_DIR=/app/data`). |
 
@@ -54,7 +54,7 @@ LabFlow v1.0.0 ships as **Desktop Installers** (zero dependencies), **Desktop Po
   - *Web Portable*: Extract `LabFlow-1.0.0-web-portable.zip` and double-click `Start-LabFlow.bat` (requires Node.js 20+).
 - **macOS (Apple Silicon `arm64` & Intel `x64`)**:
   - *Installer*: Open `LabFlow-1.0.0-mac-<arch>.dmg` and drag `LabFlow.app` to `Applications`.
-  - *Portable*: Extract `LabFlow-1.0.0-mac-<arch>-Portable.zip` and launch with `--portable` (or extract Web Portable ZIP and double-click `Start-LabFlow.command`).
+  - *Portable*: Extract `LabFlow-1.0.0-mac-<arch>.zip` and launch with `--portable` (or extract Web Portable ZIP and double-click `Start-LabFlow.command`).
   - *Unsigned Open-Source Note*: On first launch of an unsigned community build, right-click the app → **Open** (or allow via System Settings → Privacy & Security).
 - **Linux (`x64`)**:
   - *Debian / Ubuntu Installer*: `sudo apt install ./LabFlow-1.0.0-linux-x64.deb`

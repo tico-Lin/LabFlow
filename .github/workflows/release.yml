@@ -126,16 +126,16 @@ jobs:
               release/LabFlow-*-win-*.exe
           - target: macos-arm64
             os: macos-latest
-            build_cmd: npm run build:server && npx electron-builder --mac --arm64 --config electron-builder.yml
+            build_cmd: npm run build:server && npx electron-builder --mac --arm64 --config electron-builder.yml --publish never
             artifact_paths: |
               release/LabFlow-*-mac-arm64.dmg
-              release/LabFlow-*-mac-arm64-Portable.zip
+              release/LabFlow-*-mac-arm64.zip
           - target: macos-x64
             os: macos-latest
-            build_cmd: npm run build:server && npx electron-builder --mac --x64 --config electron-builder.yml
+            build_cmd: npm run build:server && npx electron-builder --mac --x64 --config electron-builder.yml --publish never
             artifact_paths: |
               release/LabFlow-*-mac-x64.dmg
-              release/LabFlow-*-mac-x64-Portable.zip
+              release/LabFlow-*-mac-x64.zip
           - target: linux-x64
             os: ubuntu-latest
             build_cmd: npm run dist:linux

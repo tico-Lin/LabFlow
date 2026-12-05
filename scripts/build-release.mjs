@@ -151,13 +151,15 @@ function collectDirectoryEntries(baseDir, zipRootPrefix) {
 
 function runViteBuild() {
   console.log('[LabFlow Release] Step 1/3: Building frontend bundle (npm run build)...');
-  const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-  const res = spawnSync(npmCmd, ['run', 'build'], {
+  const isWin = process.platform === 'win32';
+  const res = spawnSync(isWin ? 'npm.cmd' : 'npm', ['run', 'build'], {
     cwd: ROOT_DIR,
     stdio: 'inherit',
+    shell: isWin,
   });
-  if (res.status !== 0) {
-    throw new Error(`Frontend build failed with exit code ${res.status ?? 'unknown'}`);
+  if (res.error || res.status !== 0) {
+    const errDetail = res.error?.message ? ` (${res.error.message})` : '';
+    throw new Error(`Frontend build failed with exit code ${res.status ?? 'unknown'}${errDetail}`);
   }
 }
 

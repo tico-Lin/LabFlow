@@ -186,8 +186,8 @@ function main() {
       tierZh: '桌面免安裝版（隨身碟即用）',
       win: { label: `LabFlow-${version}-win-x64-Portable.exe`, url: `${releaseBaseUrl}/LabFlow-${version}-win-x64-Portable.exe` },
       mac: [
-        { label: `LabFlow-${version}-mac-arm64-Portable.zip`, url: `${releaseBaseUrl}/LabFlow-${version}-mac-arm64-Portable.zip` },
-        { label: `LabFlow-${version}-mac-x64-Portable.zip`, url: `${releaseBaseUrl}/LabFlow-${version}-mac-x64-Portable.zip` },
+        { label: `LabFlow-${version}-mac-arm64.zip`, url: `${releaseBaseUrl}/LabFlow-${version}-mac-arm64.zip` },
+        { label: `LabFlow-${version}-mac-x64.zip`, url: `${releaseBaseUrl}/LabFlow-${version}-mac-x64.zip` },
       ],
       linux: { label: `LabFlow-${version}-linux-x64.AppImage`, url: `${releaseBaseUrl}/LabFlow-${version}-linux-x64.AppImage` },
       noteEn: 'No admin rights needed; stores data alongside app in LabFlow-Data/.',
